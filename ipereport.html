@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPE Clearance Report Preparation | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-navy: #0F172A;
+            --accent-cyan: #06B6D4;
+            --accent-cyan-dark: #0891B2;
+            --neutral-gray: #CBD5E1;
+            --light-bg: #F1F5F9;
+            --white: #FFFFFF;
+            --success-green: #10B981;
+            --warning-yellow: #F59E0B;
+            --error-red: #EF4444;
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+            --border-color: #E2E8F0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary-navy);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--white);
+        }
+
+        .logo {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-cyan);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--white);
+            fill: none;
+        }
+
+        .header-title {
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--white);
+            font-size: 0.8rem;
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 1.25rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 1.25rem;
+        }
+
+        .page-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 400;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--light-bg);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-header svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent-cyan);
+        }
+
+        .card-header h3 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        /* Input Section */
+        .input-section {
+            margin-bottom: 1rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .format-hint {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            background: rgba(6, 182, 212, 0.08);
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            font-size: 0.7rem;
+            color: var(--accent-cyan-dark);
+        }
+
+        .format-hint svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--accent-cyan);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .format-examples {
+            flex: 1;
+        }
+
+        .format-examples p {
+            margin-bottom: 0.35rem;
+        }
+
+        .format-examples p:last-child {
+            margin-bottom: 0;
+        }
+
+        .format-hint code {
+            background: rgba(6, 182, 212, 0.15);
+            padding: 0.15rem 0.35rem;
+            border-radius: 3px;
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 0.65rem;
+        }
+
+        .data-textarea {
+            width: 100%;
+            min-height: 250px;
+            padding: 0.75rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 6px;
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 0.75rem;
+            line-height: 1.6;
+            resize: vertical;
+            transition: all 0.2s;
+            background: var(--white);
+        }
+
+        .data-textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        .data-textarea.has-content {
+            border-color: var(--success-green);
+        }
+
+        .data-textarea.has-error {
+            border-color: var(--error-red);
+        }
+
+        .input-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: var(--light-bg);
+            border-radius: 6px;
+            font-size: 0.7rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.65rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-cyan-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(6, 182, 212, 0.2);
+        }
+
+        .btn-primary:disabled {
+            background: var(--neutral-gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1.5px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-bg);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* Results Section */
+        .results-section {
+            display: none;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .results-stats {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: var(--light-bg);
+            border-radius: 6px;
+        }
+
+        .stat-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-icon.success {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .stat-icon.error {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .stat-icon.warning {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .stat-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .stat-icon.success svg {
+            stroke: var(--success-green);
+        }
+
+        .stat-icon.error svg {
+            stroke: var(--error-red);
+        }
+
+        .stat-icon.warning svg {
+            stroke: var(--warning-yellow);
+        }
+
+        .stat-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .stat-number {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Results Table */
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+        }
+
+        .results-table thead {
+            background: var(--light-bg);
+        }
+
+        .results-table th {
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            font-size: 0.65rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .results-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .results-table tbody tr:hover {
+            background: var(--light-bg);
+        }
+
+        .results-table tr.matched {
+            background: rgba(16, 185, 129, 0.03);
+        }
+
+        .results-table tr.error {
+            background: rgba(239, 68, 68, 0.03);
+        }
+
+        .tracking-cell {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 0.7rem;
+            color: var(--text-primary);
+        }
+
+        .nin-cell {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 0.7rem;
+        }
+
+        .nin-cell.found {
+            color: var(--success-green);
+            font-weight: 600;
+        }
+
+        .nin-cell.not-found {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .error-cell {
+            color: var(--error-red);
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .status-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status-icon.matched {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .status-icon.matched svg {
+            stroke: var(--success-green);
+        }
+
+        .status-icon.error {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .status-icon.error svg {
+            stroke: var(--error-red);
+        }
+
+        .status-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-text.matched {
+            color: var(--success-green);
+        }
+
+        .status-text.error {
+            color: var(--error-red);
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .loading-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(6, 182, 212, 0.2);
+            border-top-color: var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 1rem;
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--white);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 1001;
+            opacity: 0;
+            transform: translateY(20px);
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success-green);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error-red);
+        }
+
+        .toast-message {
+            font-size: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+
+            .results-stats {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            .stat-card {
+                flex: 1;
+                min-width: calc(50% - 0.375rem);
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .results-table {
+                font-size: 0.7rem;
+            }
+
+            .results-table th,
+            .results-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="back-btn" onclick="goBack()">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                </svg>
+            </div>
+            <h1 class="header-title">IPE Clearance Report</h1>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <div class="user-avatar">AD</div>
+                <span>Admin</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Prepare IPE Clearance Report</h2>
+            <p class="page-subtitle">Upload tracking data and process verification results</p>
+        </div>
+
+        <!-- Data Input Card -->
+        <div class="card">
+            <div class="card-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <h3>Upload Tracking Data</h3>
+            </div>
+            <div class="card-body">
+                <div class="input-section">
+                    <label class="input-label">Paste Data Below</label>
+                    
+                    <div class="format-hint">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="16" x2="12" y2="12"/>
+                            <line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        <div class="format-examples">
+                            <p><strong>Supported Formats:</strong></p>
+                            <p>• Success: <code>ABC123XYZ456789=DEF456GHI789012=12345678901</code></p>
+                            <p>• Same ID: <code>ABC123XYZ456789=ABC123XYZ456789</code></p>
+                            <p>• Error: <code>ABC123XYZ456789=No record found</code></p>
+                            <p>• Error: <code>ABC123XYZ456789=Invalid applicant data</code></p>
+                        </div>
+                    </div>
+
+                    <textarea 
+                        id="dataInput" 
+                        class="data-textarea" 
+                        placeholder="Paste your data here (one entry per line)..."
+                        oninput="validateInput()"
+                    ></textarea>
+
+                    <div class="input-stats">
+                        <div class="stat-item">
+                            <span>Total Lines:</span>
+                            <span class="stat-value" id="totalLines">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Valid Entries:</span>
+                            <span class="stat-value" id="validLines">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Invalid Entries:</span>
+                            <span class="stat-value" id="invalidLines">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="processBtn" onclick="processUpload()" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 11 12 14 22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                        Process Data
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearInput()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        Clear Input
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-section">
+            <div class="card">
+                <div class="card-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                    <h3>Processing Results</h3>
+                </div>
+                <div class="card-body">
+                    <div class="results-header">
+                        <div class="results-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon success">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-details">
+                                    <span class="stat-label">Successful</span>
+                                    <span class="stat-number" id="matchedCount">0</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon error">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="15" y1="9" x2="9" y2="15"/>
+                                        <line x1="9" y1="9" x2="15" y2="15"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-details">
+                                    <span class="stat-label">Errors</span>
+                                    <span class="stat-number" id="errorCount">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Old Tracking ID</th>
+                                    <th>New Tracking ID</th>
+                                    <th>NIN Number</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsBody">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="action-buttons" style="margin-top: 1.25rem;">
+                        <button class="btn btn-primary" onclick="updateDatabase()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                <polyline points="17 21 17 13 7 13 7 21"/>
+                                <polyline points="7 3 7 8 15 8"/>
+                            </svg>
+                            Update IPE Clearance
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loadingText">Processing...</div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        // Global variables
+        let processedResults = [];
+        let existingDatabase = JSON.parse(localStorage.getItem('ipeClearanceData') || '[]');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            validateInput();
+        });
+
+        // Validate input
+        function validateInput() {
+            const input = document.getElementById('dataInput');
+            const lines = input.value.trim().split('\n').filter(line => line.trim() !== '');
+            
+            let validCount = 0;
+            let invalidCount = 0;
+
+            lines.forEach(line => {
+                if (isValidFormat(line.trim())) {
+                    validCount++;
+                } else {
+                    invalidCount++;
+                }
+            });
+
+            // Update stats
+            document.getElementById('totalLines').textContent = lines.length;
+            document.getElementById('validLines').textContent = validCount;
+            document.getElementById('invalidLines').textContent = invalidCount;
+
+            // Update textarea styling
+            if (lines.length === 0) {
+                input.className = 'data-textarea';
+            } else if (invalidCount > 0) {
+                input.className = 'data-textarea has-error';
+            } else {
+                input.className = 'data-textarea has-content';
+            }
+
+            // Enable/disable process button
+            const processBtn = document.getElementById('processBtn');
+            processBtn.disabled = validCount === 0;
+        }
+
+        // Check if line is in valid format
+        function isValidFormat(line) {
+            const parts = line.split('=');
+            
+            // Must have at least 2 parts (Old Tracking ID and something else)
+            if (parts.length < 2) return false;
+
+            const oldTrackingId = parts[0].trim();
+            
+            // Old tracking ID must be 15 alphanumeric characters
+            if (!/^[A-Za-z0-9]{15}$/.test(oldTrackingId)) return false;
+
+            // Second part can be:
+            // 1. A new tracking ID (15 alphanumeric)
+            // 2. An error message (any text)
+            const secondPart = parts[1].trim();
+            
+            if (parts.length === 2) {
+                // Either new tracking ID or error message - both are valid
+                return secondPart.length > 0;
+            } else if (parts.length === 3) {
+                // Old=New=NIN format
+                const newTrackingId = secondPart;
+                const nin = parts[2].trim();
+                
+                // New tracking ID must be 15 alphanumeric
+                if (!/^[A-Za-z0-9]{15}$/.test(newTrackingId)) return false;
+                
+                // NIN must be 11 digits
+                if (!/^\d{11}$/.test(nin)) return false;
+                
+                return true;
+            }
+
+            return false;
+        }
+
+        // Clear input
+        function clearInput() {
+            const input = document.getElementById('dataInput');
+            input.value = '';
+            input.className = 'data-textarea';
+            validateInput();
+            
+            // Hide results section
+            document.getElementById('resultsSection').style.display = 'none';
+            processedResults = [];
+
+            showToast('Input cleared', 'success');
+        }
+
+        // Process upload
+        function processUpload() {
+            const input = document.getElementById('dataInput');
+            const lines = input.value.trim().split('\n').filter(line => line.trim() !== '');
+
+            if (lines.length === 0) {
+                showToast('No data to process', 'error');
+                return;
+            }
+
+            // Show loading
+            showLoading('Processing data...');
+
+            setTimeout(() => {
+                processedResults = [];
+                let successCount = 0;
+                let errorCount = 0;
+
+                lines.forEach((line, index) => {
+                    const trimmedLine = line.trim();
+                    if (!isValidFormat(trimmedLine)) return;
+
+                    const parts = trimmedLine.split('=');
+                    const oldTrackingId = parts[0].trim().toUpperCase();
+                    
+                    let result = {
+                        index: index + 1,
+                        oldTrackingId: oldTrackingId,
+                        newTrackingId: '',
+                        nin: '',
+                        isSuccess: false,
+                        errorMessage: ''
+                    };
+
+                    if (parts.length === 3) {
+                        // Format: Old=New=NIN
+                        const newTrackingId = parts[1].trim().toUpperCase();
+                        const nin = parts[2].trim();
+                        
+                        if (/^[A-Za-z0-9]{15}$/.test(newTrackingId) && /^\d{11}$/.test(nin)) {
+                            result.newTrackingId = newTrackingId;
+                            result.nin = nin;
+                            result.isSuccess = true;
+                            successCount++;
+                        } else {
+                            result.errorMessage = 'Invalid format';
+                            errorCount++;
+                        }
+                    } else if (parts.length === 2) {
+                        const secondPart = parts[1].trim().toUpperCase();
+                        
+                        // Check if it's a tracking ID (same as old or different)
+                        if (/^[A-Za-z0-9]{15}$/.test(secondPart)) {
+                            result.newTrackingId = secondPart;
+                            result.nin = 'N/A';
+                            result.isSuccess = true;
+                            successCount++;
+                        } else {
+                            // It's an error message
+                            result.errorMessage = parts[1].trim(); // Keep original case for error
+                            errorCount++;
+                        }
+                    }
+
+                    processedResults.push(result);
+                });
+
+                // Update results display
+                displayResults(successCount, errorCount);
+                hideLoading();
+                showToast(`Processed ${processedResults.length} records`, 'success');
+
+            }, 1000);
+        }
+
+        // Display results
+        function displayResults(successCount, errorCount) {
+            document.getElementById('resultsSection').style.display = 'block';
+            document.getElementById('matchedCount').textContent = successCount;
+            document.getElementById('errorCount').textContent = errorCount;
+
+            const resultsBody = document.getElementById('resultsBody');
+            resultsBody.innerHTML = '';
+
+            processedResults.forEach(result => {
+                const row = document.createElement('tr');
+                row.className = result.isSuccess ? 'matched' : 'error';
+
+                if (result.isSuccess) {
+                    row.innerHTML = `
+                        <td><strong>${result.index}</strong></td>
+                        <td class="tracking-cell">${result.oldTrackingId}</td>
+                        <td class="tracking-cell">${result.newTrackingId}</td>
+                        <td class="nin-cell ${result.nin !== 'N/A' ? 'found' : 'not-found'}">
+                            ${result.nin}
+                        </td>
+                        <td>
+                            <div class="status-cell">
+                                <span class="status-icon matched">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                </span>
+                                <span class="status-text matched">Success</span>
+                            </div>
+                        </td>
+                    `;
+                } else {
+                    row.innerHTML = `
+                        <td><strong>${result.index}</strong></td>
+                        <td class="tracking-cell">${result.oldTrackingId}</td>
+                        <td class="error-cell" colspan="2">${result.errorMessage}</td>
+                        <td>
+                            <div class="status-cell">
+                                <span class="status-icon error">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"/>
+                                        <line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                </span>
+                                <span class="status-text error">Error</span>
+                            </div>
+                        </td>
+                    `;
+                }
+
+                resultsBody.appendChild(row);
+            });
+
+            // Scroll to results
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update database
+        function updateDatabase() {
+            const successResults = processedResults.filter(r => r.isSuccess);
+
+            if (successResults.length === 0) {
+                showToast('No successful records to update', 'error');
+                return;
+            }
+
+            showLoading('Updating IPE Clearance database...');
+
+            setTimeout(() => {
+                // Update or add to database
+                successResults.forEach(result => {
+                    const dbIndex = existingDatabase.findIndex(r => 
+                        r.oldTrackingId && r.oldTrackingId.toUpperCase() === result.oldTrackingId
+                    );
+
+                    const record = {
+                        oldTrackingId: result.oldTrackingId,
+                        newTrackingId: result.newTrackingId,
+                        ninNumber: result.nin,
+                        status: 'completed',
+                        updatedAt: new Date().toISOString()
+                    };
+
+                    if (dbIndex !== -1) {
+                        existingDatabase[dbIndex] = record;
+                    } else {
+                        existingDatabase.push(record);
+                    }
+                });
+
+                hideLoading();
+                showToast(`Updated ${successResults.length} records in IPE Clearance`, 'success');
+
+                // Store in localStorage
+                localStorage.setItem('ipeClearanceData', JSON.stringify(existingDatabase));
+
+            }, 1500);
+        }
+
+        // Download results
+        function downloadResults() {
+            if (processedResults.length === 0) {
+                showToast('No results to download', 'error');
+                return;
+            }
+
+            let csvContent = 'Index,Old Tracking ID,New Tracking ID,NIN Number,Status,Error Message\n';
+
+            processedResults.forEach(result => {
+                if (result.isSuccess) {
+                    csvContent += `${result.index},${result.oldTrackingId},${result.newTrackingId},${result.nin},Success,\n`;
+                } else {
+                    csvContent += `${result.index},${result.oldTrackingId},,,Error,"${result.errorMessage}"\n`;
+                }
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            const date = new Date().toISOString().split('T')[0];
+
+            link.setAttribute('href', url);
+            link.setAttribute('download', `ipe_clearance_report_${date}.csv`);
+            link.style.visibility = 'hidden';
+
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('Results downloaded successfully', 'success');
+        }
+
+        // Go back
+        function goBack() {
+            if (confirm('Are you sure you want to go back? Any unsaved data will be lost.')) {
+                window.history.back();
+            }
+        }
+
+        // Show loading
+        function showLoading(text) {
+            document.getElementById('loadingText').textContent = text;
+            document.getElementById('loadingOverlay').classList.add('show');
+        }
+
+        // Hide loading
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
+        }
+
+        // Show toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+
+            toast.className = `toast ${type}`;
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

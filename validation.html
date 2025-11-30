@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIN Validation | Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-navy: #0F172A;
+            --accent-cyan: #06B6D4;
+            --neutral-gray: #CBD5E1;
+            --light-bg: #F1F5F9;
+            --white: #FFFFFF;
+            --success-green: #10B981;
+            --warning-yellow: #F59E0B;
+            --error-red: #EF4444;
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+            --border-color: #E2E8F0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary-navy);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-cyan);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--white);
+        }
+
+        .header-title {
+            color: var(--white);
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--white);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .stat-icon.pending {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .stat-icon.pending svg {
+            stroke: var(--warning-yellow);
+        }
+
+        .stat-icon.processing {
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .stat-icon.processing svg {
+            stroke: var(--accent-cyan);
+        }
+
+        .stat-icon.completed {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .stat-icon.completed svg {
+            stroke: var(--success-green);
+        }
+
+        .stat-icon.rejected {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .stat-icon.rejected svg {
+            stroke: var(--error-red);
+        }
+
+        .stat-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-info p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .filter-title svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--accent-cyan);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            background: var(--white);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        .filter-group input::placeholder {
+            color: var(--neutral-gray);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #0891B2;
+        }
+
+        .btn-secondary {
+            background: var(--light-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        .btn-success {
+            background: var(--success-green);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        /* Table Section */
+        .table-section {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .table-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .result-count {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .result-count span {
+            font-weight: 600;
+            color: var(--accent-cyan);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--light-bg);
+        }
+
+        th {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 1rem 1.25rem;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: var(--light-bg);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .nin-number {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: var(--primary-navy);
+            letter-spacing: 0.5px;
+        }
+
+        .email-cell {
+            color: var(--text-secondary);
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .status-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-yellow);
+        }
+
+        .status-pending .dot {
+            background: var(--warning-yellow);
+        }
+
+        .status-processing {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent-cyan);
+        }
+
+        .status-processing .dot {
+            background: var(--accent-cyan);
+        }
+
+        .status-completed {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-green);
+        }
+
+        .status-completed .dot {
+            background: var(--success-green);
+        }
+
+        .status-rejected {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error-red);
+        }
+
+        .status-rejected .dot {
+            background: var(--error-red);
+        }
+
+        .timestamp {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .remark-cell {
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .remark-cell:hover {
+            white-space: normal;
+            word-wrap: break-word;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .pagination-info {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pagination-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            background: var(--white);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: var(--light-bg);
+            border-color: var(--accent-cyan);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-secondary);
+        }
+
+        .page-numbers {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .page-number {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            background: var(--white);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            transition: all 0.2s;
+        }
+
+        .page-number:hover {
+            background: var(--light-bg);
+        }
+
+        .page-number.active {
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            color: var(--white);
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            stroke: var(--neutral-gray);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.125rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--success-green);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-actions {
+                flex-wrap: wrap;
+            }
+
+            .table-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .pagination {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            th, td {
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 00-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 010 7.75"/>
+                </svg>
+            </div>
+            <h1 class="header-title">NIN Validation Portal</h1>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <div class="user-avatar">AD</div>
+                <span>Admin User</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">NIN Validation Records</h2>
+            <p class="page-subtitle">Manage and track National Identification Number validation requests</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon pending">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="pending-count">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon processing">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12a9 9 0 11-6.219-8.56"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="processing-count">0</h3>
+                    <p>Processing</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon completed">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="completed-count">0</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon rejected">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="15" y1="9" x2="9" y2="15"/>
+                        <line x1="9" y1="9" x2="15" y2="15"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="rejected-count">0</h3>
+                    <p>Rejected</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-header">
+                <div class="filter-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                    </svg>
+                    Search & Filter
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-secondary" onclick="resetFilters()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8"/>
+                            <path d="M21 3v5h-5"/>
+                            <path d="M21 12a9 9 0 01-9 9 9.75 9.75 0 01-6.74-2.74L3 16"/>
+                            <path d="M3 21v-5h5"/>
+                        </svg>
+                        Reset
+                    </button>
+                    <button class="btn btn-primary" onclick="applyFilters()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        Search
+                    </button>
+                </div>
+            </div>
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="filter-email">Email Address</label>
+                    <input type="email" id="filter-email" placeholder="Enter email address">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-nin">NIN Number</label>
+                    <input type="text" id="filter-nin" placeholder="Enter NIN number">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-status">Status</label>
+                    <select id="filter-status">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="completed">Completed</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-date">Date Range</label>
+                    <input type="date" id="filter-date">
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-section">
+            <div class="table-header">
+                <h3 class="table-title">Validation Records</h3>
+                <div class="table-info">
+                    <span class="result-count">Showing <span id="showing-count">0</span> of <span id="total-count">0</span> records</span>
+                    <button class="btn btn-success" onclick="downloadFilteredData()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Download CSV
+                    </button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TRN ID</th>
+                            <th>Email</th>
+                            <th>NIN Number</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+                            <th>Remark</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                </svg>
+                <h3>No records found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <div class="pagination-info">
+                    Page <span id="current-page">1</span> of <span id="total-pages">1</span>
+                </div>
+                <div class="pagination-controls">
+                    <button class="pagination-btn" id="prev-btn" onclick="previousPage()" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="page-numbers">
+                        <!-- Page numbers will be populated by JavaScript -->
+                    </div>
+                    <button class="pagination-btn" id="next-btn" onclick="nextPage()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span id="toast-message">Download completed successfully!</span>
+    </div>
+
+    <script>
+        // Sample Data for NIN Validation
+        const sampleData = [
+            { trnId: 'NIN001', email: 'adebayo.samuel@example.com', ninNumber: '12345678901', status: 'completed', timestamp: '2024-01-15 09:30:45', remark: 'NIN verified successfully with NIMC database' },
+            { trnId: 'NIN002', email: 'fatima.hassan@example.com', ninNumber: '23456789012', status: 'pending', timestamp: '2024-01-15 10:15:22', remark: 'Awaiting NIMC verification response' },
+            { trnId: 'NIN003', email: 'chukwu.emeka@example.com', ninNumber: '34567890123', status: 'processing', timestamp: '2024-01-15 11:45:00', remark: 'Cross-referencing with biometric data' },
+            { trnId: 'NIN004', email: 'amina.yusuf@example.com', ninNumber: '45678901234', status: 'rejected', timestamp: '2024-01-15 12:00:33', remark: 'NIN does not match provided details' },
+            { trnId: 'NIN005', email: 'oluwaseun.ade@example.com', ninNumber: '56789012345', status: 'completed', timestamp: '2024-01-15 13:20:11', remark: 'Verification complete - all data matched' },
+            { trnId: 'NIN006', email: 'blessing.okon@example.com', ninNumber: '67890123456', status: 'pending', timestamp: '2024-01-15 14:05:55', remark: 'Initial validation request received' },
+            { trnId: 'NIN007', email: 'ibrahim.musa@example.com', ninNumber: '78901234567', status: 'processing', timestamp: '2024-01-15 14:30:00', remark: 'Verifying with state of origin records' },
+            { trnId: 'NIN008', email: 'ngozi.okwu@example.com', ninNumber: '89012345678', status: 'completed', timestamp: '2024-01-15 15:10:22', remark: 'Fast-track verification approved' },
+            { trnId: 'NIN009', email: 'abdullahi.sani@example.com', ninNumber: '90123456789', status: 'rejected', timestamp: '2024-01-15 15:45:18', remark: 'Invalid NIN format detected' },
+            { trnId: 'NIN010', email: 'chioma.eze@example.com', ninNumber: '01234567890', status: 'pending', timestamp: '2024-01-15 16:00:00', remark: 'Pending manual review' },
+            { trnId: 'NIN011', email: 'yusuf.bello@example.com', ninNumber: '11223344556', status: 'processing', timestamp: '2024-01-16 08:30:00', remark: 'Document verification in progress' },
+            { trnId: 'NIN012', email: 'grace.obi@example.com', ninNumber: '22334455667', status: 'completed', timestamp: '2024-01-16 09:15:45', remark: 'Expedited processing complete' },
+            { trnId: 'NIN013', email: 'emmanuel.peter@example.com', ninNumber: '33445566778', status: 'pending', timestamp: '2024-01-16 10:00:00', remark: 'Additional documentation requested' },
+            { trnId: 'NIN014', email: 'halima.danjuma@example.com', ninNumber: '44556677889', status: 'rejected', timestamp: '2024-01-16 10:45:33', remark: 'Duplicate NIN submission detected' },
+            { trnId: 'NIN015', email: 'tunde.akinsola@example.com', ninNumber: '55667788990', status: 'processing', timestamp: '2024-01-16 11:30:00', remark: 'Final verification stage' },
+        ];
+
+        // State
+        let filteredData = [...sampleData];
+        let currentPage = 1;
+        const itemsPerPage = 50;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats();
+            renderTable();
+            setupEventListeners();
+        });
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            document.getElementById('filter-email').addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') applyFilters();
+            });
+            document.getElementById('filter-nin').addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') applyFilters();
+            });
+        }
+
+        // Update Statistics
+        function updateStats() {
+            const stats = {
+                pending: sampleData.filter(d => d.status === 'pending').length,
+                processing: sampleData.filter(d => d.status === 'processing').length,
+                completed: sampleData.filter(d => d.status === 'completed').length,
+                rejected: sampleData.filter(d => d.status === 'rejected').length
+            };
+
+            document.getElementById('pending-count').textContent = stats.pending;
+            document.getElementById('processing-count').textContent = stats.processing;
+            document.getElementById('completed-count').textContent = stats.completed;
+            document.getElementById('rejected-count').textContent = stats.rejected;
+        }
+
+        // Apply Filters
+        function applyFilters() {
+            const email = document.getElementById('filter-email').value.toLowerCase().trim();
+            const nin = document.getElementById('filter-nin').value.toLowerCase().trim();
+            const status = document.getElementById('filter-status').value;
+            const date = document.getElementById('filter-date').value;
+
+            filteredData = sampleData.filter(item => {
+                const matchEmail = !email || item.email.toLowerCase().includes(email);
+                const matchNin = !nin || item.ninNumber.toLowerCase().includes(nin);
+                const matchStatus = !status || item.status === status;
+                const matchDate = !date || item.timestamp.startsWith(date);
+
+                return matchEmail && matchNin && matchStatus && matchDate;
+            });
+
+            currentPage = 1;
+            renderTable();
+        }
+
+        // Reset Filters
+        function resetFilters() {
+            document.getElementById('filter-email').value = '';
+            document.getElementById('filter-nin').value = '';
+            document.getElementById('filter-status').value = '';
+            document.getElementById('filter-date').value = '';
+
+            filteredData = [...sampleData];
+            currentPage = 1;
+            renderTable();
+        }
+
+        // Render Table
+        function renderTable() {
+            const tableBody = document.getElementById('table-body');
+            const emptyState = document.getElementById('empty-state');
+            const pagination = document.getElementById('pagination');
+
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageData = filteredData.slice(startIndex, endIndex);
+            const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+
+            // Update counts
+            document.getElementById('showing-count').textContent = pageData.length;
+            document.getElementById('total-count').textContent = filteredData.length;
+
+            if (filteredData.length === 0) {
+                tableBody.innerHTML = '';
+                emptyState.style.display = 'block';
+                pagination.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            pagination.style.display = 'flex';
+
+            // Render rows
+            tableBody.innerHTML = pageData.map(item => `
+                <tr>
+                    <td><strong>${item.trnId}</strong></td>
+                    <td class="email-cell">${item.email}</td>
+                    <td class="nin-number">${formatNIN(item.ninNumber)}</td>
+                    <td>
+                        <span class="status-badge status-${item.status}">
+                            <span class="dot"></span>
+                            ${item.status}
+                        </span>
+                    </td>
+                    <td class="timestamp">${item.timestamp}</td>
+                    <td class="remark-cell" title="${item.remark}">${item.remark}</td>
+                </tr>
+            `).join('');
+
+            // Update pagination
+            updatePagination(totalPages);
+        }
+
+        // Format NIN for display (XXX-XXXX-XXXX)
+        function formatNIN(nin) {
+            if (nin.length === 11) {
+                return `${nin.slice(0, 3)}-${nin.slice(3, 7)}-${nin.slice(7)}`;
+            }
+            return nin;
+        }
+
+        // Update Pagination
+        function updatePagination(totalPages) {
+            document.getElementById('current-page').textContent = currentPage;
+            document.getElementById('total-pages').textContent = totalPages;
+
+            document.getElementById('prev-btn').disabled = currentPage === 1;
+            document.getElementById('next-btn').disabled = currentPage === totalPages;
+
+            // Render page numbers
+            const pageNumbers = document.getElementById('page-numbers');
+            let html = '';
+
+            for (let i = 1; i <= Math.min(totalPages, 5); i++) {
+                html += `<button class="page-number ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+
+            pageNumbers.innerHTML = html;
+        }
+
+        // Pagination Controls
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderTable();
+            }
+        }
+
+        function nextPage() {
+            const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderTable();
+            }
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderTable();
+        }
+
+        // Download Filtered Data as CSV
+        function downloadFilteredData() {
+            if (filteredData.length === 0) {
+                showToast('No data to download!');
+                return;
+            }
+
+            const headers = ['TRN ID', 'Email', 'NIN Number', 'Status', 'Timestamp', 'Remark'];
+            const csvContent = [
+                headers.join(','),
+                ...filteredData.map(item => [
+                    item.trnId,
+                    item.email,
+                    item.ninNumber,
+                    item.status,
+                    item.timestamp,
+                    `"${item.remark.replace(/"/g, '""')}"`
+                ].join(','))
+            ].join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+
+            link.setAttribute('href', url);
+            link.setAttribute('download', `nin_validation_export_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast(`Successfully downloaded ${filteredData.length} records!`);
+        }
+
+        // Show Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

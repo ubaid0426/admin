@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet Funding | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-navy: #0F172A;
+            --accent-cyan: #06B6D4;
+            --accent-cyan-dark: #0891B2;
+            --neutral-gray: #CBD5E1;
+            --light-bg: #F1F5F9;
+            --white: #FFFFFF;
+            --success-green: #10B981;
+            --warning-yellow: #F59E0B;
+            --error-red: #EF4444;
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+            --border-color: #E2E8F0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary-navy);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--white);
+        }
+
+        .logo {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-cyan);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--white);
+            fill: none;
+        }
+
+        .header-title {
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--white);
+            font-size: 0.8rem;
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 1.25rem 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 1.25rem;
+        }
+
+        .page-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 400;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--light-bg);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-header svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent-cyan);
+        }
+
+        .card-header h3 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-label.required::after {
+            content: '*';
+            color: var(--error-red);
+            margin-left: 0.25rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            stroke: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.65rem 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            transition: all 0.2s;
+            background: var(--white);
+        }
+
+        .form-input.with-icon {
+            padding-left: 2.5rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        .form-input:disabled {
+            background: var(--light-bg);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Action Selector */
+        .action-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .action-option {
+            position: relative;
+        }
+
+        .action-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .action-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--white);
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .action-label svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 2;
+        }
+
+        .action-option input[type="radio"]:checked + .action-label {
+            border-color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.05);
+            color: var(--accent-cyan-dark);
+        }
+
+        .action-option input[type="radio"]:checked + .action-label.credit {
+            border-color: var(--success-green);
+            background: rgba(16, 185, 129, 0.05);
+            color: var(--success-green);
+        }
+
+        .action-option input[type="radio"]:checked + .action-label.credit svg {
+            stroke: var(--success-green);
+        }
+
+        .action-option input[type="radio"]:checked + .action-label.debit {
+            border-color: var(--error-red);
+            background: rgba(239, 68, 68, 0.05);
+            color: var(--error-red);
+        }
+
+        .action-option input[type="radio"]:checked + .action-label.debit svg {
+            stroke: var(--error-red);
+        }
+
+        .action-label:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        /* Amount Input with Currency */
+        .amount-input-wrapper {
+            position: relative;
+        }
+
+        .currency-symbol {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+        }
+
+        .amount-input {
+            padding-left: 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Info Box */
+        .info-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            background: rgba(6, 182, 212, 0.08);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 0.75rem;
+            color: var(--accent-cyan-dark);
+        }
+
+        .info-box svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--accent-cyan);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Transaction Summary */
+        .summary-box {
+            background: var(--light-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .summary-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.75rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            padding-top: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .summary-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .summary-value {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .summary-item:last-child .summary-label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .summary-item:last-child .summary-value {
+            font-size: 1.1rem;
+            color: var(--accent-cyan-dark);
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem 1.25rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: var(--white);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-cyan-dark);
+            box-shadow: 0 2px 8px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--light-bg);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .loading-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 300px;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--light-bg);
+            border-top-color: var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--white);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 1001;
+            transform: translateY(150%);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success-green);
+        }
+
+        .toast.success svg {
+            stroke: var(--success-green);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error-red);
+        }
+
+        .toast.error svg {
+            stroke: var(--error-red);
+        }
+
+        .toast-message {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .main-content {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 0.75rem 1rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .action-selector {
+                grid-template-columns: 1fr;
+            }
+
+            .toast {
+                left: 1rem;
+                right: 1rem;
+                bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="back-btn" onclick="goBack()" title="Go back">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+            </button>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                    <line x1="1" y1="10" x2="23" y2="10"/>
+                </svg>
+            </div>
+            <h1 class="header-title">Wallet Funding</h1>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <div class="user-avatar">AD</div>
+                <span>Admin</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Manage Wallet Balance</h2>
+            <p class="page-subtitle">Credit or debit user wallet accounts</p>
+        </div>
+
+        <!-- Funding Form Card -->
+        <div class="card">
+            <div class="card-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="16"/>
+                    <line x1="8" y1="12" x2="16" y2="12"/>
+                </svg>
+                <h3>Transaction Details</h3>
+            </div>
+            <div class="card-body">
+                <form id="fundingForm">
+                    <!-- Action Selection -->
+                    <div class="form-group">
+                        <label class="form-label required">Action</label>
+                        <div class="action-selector">
+                            <div class="action-option">
+                                <input type="radio" id="credit" name="action" value="credit" checked>
+                                <label for="credit" class="action-label credit">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"/>
+                                        <polyline points="19 12 12 19 5 12"/>
+                                    </svg>
+                                    Credit Wallet
+                                </label>
+                            </div>
+                            <div class="action-option">
+                                <input type="radio" id="debit" name="action" value="debit">
+                                <label for="debit" class="action-label debit">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="19" x2="12" y2="5"/>
+                                        <polyline points="5 12 12 5 19 12"/>
+                                    </svg>
+                                    Debit Wallet
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Email -->
+                    <div class="form-group">
+                        <label for="userEmail" class="form-label required">User Email</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            <input 
+                                type="email" 
+                                id="userEmail" 
+                                class="form-input with-icon" 
+                                placeholder="user@example.com"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Amount -->
+                    <div class="form-group">
+                        <label for="amount" class="form-label required">Amount</label>
+                        <div class="amount-input-wrapper">
+                            <span class="currency-symbol">₦</span>
+                            <input 
+                                type="number" 
+                                id="amount" 
+                                class="form-input amount-input" 
+                                placeholder="0.00"
+                                step="0.01"
+                                min="0"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Info Box -->
+                    <div class="info-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="16" x2="12" y2="12"/>
+                            <line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        <div>
+                            <strong>Note:</strong> Credit transactions add funds to the user's wallet, while debit transactions subtract funds. Please verify the user email and amount before processing.
+                        </div>
+                    </div>
+
+                    <!-- Transaction Summary -->
+                    <div class="summary-box" id="summaryBox" style="display: none;">
+                        <div class="summary-title">Transaction Summary</div>
+                        <div class="summary-item">
+                            <span class="summary-label">Action Type</span>
+                            <span class="summary-value" id="summaryAction">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">User Account</span>
+                            <span class="summary-value" id="summaryEmail">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Amount</span>
+                            <span class="summary-value" id="summaryAmount">₦0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="1 4 1 10 7 10"/>
+                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                            </svg>
+                            Reset
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Process Transaction
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <div class="loading-text" id="loadingText">Processing transaction...</div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <div class="toast-message" id="toast-message"></div>
+    </div>
+
+    <script>
+        // Form elements
+        const form = document.getElementById('fundingForm');
+        const actionInputs = document.querySelectorAll('input[name="action"]');
+        const emailInput = document.getElementById('userEmail');
+        const amountInput = document.getElementById('amount');
+        const summaryBox = document.getElementById('summaryBox');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Update summary on input change
+        function updateSummary() {
+            const action = document.querySelector('input[name="action"]:checked').value;
+            const email = emailInput.value;
+            const amount = parseFloat(amountInput.value) || 0;
+
+            if (email && amount > 0) {
+                summaryBox.style.display = 'block';
+                document.getElementById('summaryAction').textContent = action === 'credit' ? 'Credit (Add Funds)' : 'Debit (Subtract Funds)';
+                document.getElementById('summaryEmail').textContent = email;
+                document.getElementById('summaryAmount').textContent = `₦${amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+                
+                // Change amount color based on action
+                const amountElement = document.getElementById('summaryAmount');
+                if (action === 'credit') {
+                    amountElement.style.color = 'var(--success-green)';
+                } else {
+                    amountElement.style.color = 'var(--error-red)';
+                }
+            } else {
+                summaryBox.style.display = 'none';
+            }
+        }
+
+        // Event listeners for summary update
+        actionInputs.forEach(input => {
+            input.addEventListener('change', updateSummary);
+        });
+        emailInput.addEventListener('input', updateSummary);
+        amountInput.addEventListener('input', updateSummary);
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const action = document.querySelector('input[name="action"]:checked').value;
+            const email = emailInput.value;
+            const amount = parseFloat(amountInput.value);
+
+            // Validate
+            if (!email || !amount || amount <= 0) {
+                showToast('Please fill in all required fields correctly', 'error');
+                return;
+            }
+
+            // Confirm action
+            const actionText = action === 'credit' ? 'credit' : 'debit';
+            const confirmMessage = `Are you sure you want to ${actionText} ₦${amount.toFixed(2)} ${action === 'credit' ? 'to' : 'from'} ${email}?`;
+            
+            if (confirm(confirmMessage)) {
+                processTransaction(action, email, amount);
+            }
+        });
+
+        // Process transaction
+        function processTransaction(action, email, amount) {
+            showLoading('Processing transaction...');
+            submitBtn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+                // Store transaction (in real app, this would be sent to backend)
+                const transaction = {
+                    id: 'TXN' + Date.now(),
+                    action: action,
+                    email: email,
+                    amount: amount,
+                    timestamp: new Date().toISOString(),
+                    status: 'completed'
+                };
+
+                // Store in localStorage for demo
+                let transactions = JSON.parse(localStorage.getItem('walletTransactions') || '[]');
+                transactions.unshift(transaction);
+                localStorage.setItem('walletTransactions', JSON.stringify(transactions));
+
+                hideLoading();
+                submitBtn.disabled = false;
+
+                const successMessage = `Successfully ${action === 'credit' ? 'credited' : 'debited'} ₦${amount.toFixed(2)} ${action === 'credit' ? 'to' : 'from'} ${email}`;
+                showToast(successMessage, 'success');
+
+                // Reset form after short delay
+                setTimeout(() => {
+                    resetForm();
+                }, 1500);
+            }, 2000);
+        }
+
+        // Reset form
+        function resetForm() {
+            form.reset();
+            summaryBox.style.display = 'none';
+            document.getElementById('credit').checked = true;
+        }
+
+        // Go back
+        function goBack() {
+            window.history.back();
+        }
+
+        // Show loading
+        function showLoading(text) {
+            document.getElementById('loadingText').textContent = text;
+            document.getElementById('loadingOverlay').classList.add('show');
+        }
+
+        // Hide loading
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
+        }
+
+        // Show toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+
+            toast.className = `toast ${type}`;
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Format currency input
+        amountInput.addEventListener('blur', function() {
+            if (this.value) {
+                const value = parseFloat(this.value);
+                if (!isNaN(value)) {
+                    this.value = value.toFixed(2);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

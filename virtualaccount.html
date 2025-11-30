@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Account Numbers | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-navy: #0F172A;
+            --accent-cyan: #06B6D4;
+            --accent-cyan-dark: #0891B2;
+            --neutral-gray: #CBD5E1;
+            --light-bg: #F1F5F9;
+            --white: #FFFFFF;
+            --success-green: #10B981;
+            --warning-yellow: #F59E0B;
+            --error-red: #EF4444;
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+            --border-color: #E2E8F0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary-navy);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--white);
+        }
+
+        .logo {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-cyan);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--white);
+            fill: none;
+        }
+
+        .header-title {
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--white);
+            font-size: 0.8rem;
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 1.25rem 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-title-section {
+            flex: 1;
+        }
+
+        .page-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 400;
+        }
+
+        .page-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--light-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-header svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent-cyan);
+        }
+
+        .card-header h3 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Search Bar */
+        .search-wrapper {
+            position: relative;
+            min-width: 280px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            stroke: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.primary {
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .stat-icon.success {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .stat-icon.warning {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .stat-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .stat-icon.primary svg {
+            stroke: var(--accent-cyan);
+        }
+
+        .stat-icon.success svg {
+            stroke: var(--success-green);
+        }
+
+        .stat-icon.warning svg {
+            stroke: var(--warning-yellow);
+        }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--light-bg);
+        }
+
+        th {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.8rem;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s;
+        }
+
+        tbody tr:hover {
+            background: rgba(6, 182, 212, 0.02);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .email-cell {
+            color: var(--accent-cyan-dark);
+            font-weight: 500;
+        }
+
+        .ref-cell {
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .account-name-cell {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .account-number-cell {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .bank-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bank-logo {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            background: var(--light-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+        }
+
+        .action-cell {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.5rem 0.85rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: var(--white);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-cyan-dark);
+            box-shadow: 0 2px 8px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--light-bg);
+        }
+
+        .btn-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-yellow);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .btn-warning:hover:not(:disabled) {
+            background: rgba(245, 158, 11, 0.15);
+        }
+
+        .btn-icon {
+            padding: 0.5rem;
+            width: 32px;
+            height: 32px;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .badge.active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-green);
+        }
+
+        .badge.inactive {
+            background: rgba(100, 116, 139, 0.1);
+            color: var(--text-secondary);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .empty-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--text-secondary);
+        }
+
+        .empty-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .loading-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 300px;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--light-bg);
+            border-top-color: var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--white);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 1001;
+            transform: translateY(150%);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success-green);
+        }
+
+        .toast.success svg {
+            stroke: var(--success-green);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error-red);
+        }
+
+        .toast.error svg {
+            stroke: var(--error-red);
+        }
+
+        .toast-message {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 0.75rem 1rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .page-actions {
+                width: 100%;
+            }
+
+            .search-wrapper {
+                min-width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-container {
+                margin: 0 -1rem;
+            }
+
+            table {
+                font-size: 0.75rem;
+            }
+
+            th, td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .toast {
+                left: 1rem;
+                right: 1rem;
+                bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="back-btn" onclick="goBack()" title="Go back">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+            </button>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                </svg>
+            </div>
+            <h1 class="header-title">Virtual Account Numbers</h1>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <div class="user-avatar">AD</div>
+                <span>Admin</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div class="page-title-section">
+                <h2 class="page-title">Virtual Account Management</h2>
+                <p class="page-subtitle">Manage user virtual account numbers and bank details</p>
+            </div>
+            <div class="page-actions">
+                <button class="btn btn-secondary" onclick="exportData()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Export
+                </button>
+                <button class="btn btn-primary" onclick="refreshData()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="1 4 1 10 7 10"/>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Total Accounts</div>
+                    <div class="stat-value" id="totalAccounts">0</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon success">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Active Accounts</div>
+                    <div class="stat-value" id="activeAccounts">0</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon warning">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                        <line x1="1" y1="10" x2="23" y2="10"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Banks Connected</div>
+                    <div class="stat-value" id="banksCount">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accounts Table Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="8" y1="6" x2="21" y2="6"/>
+                        <line x1="8" y1="12" x2="21" y2="12"/>
+                        <line x1="8" y1="18" x2="21" y2="18"/>
+                        <line x1="3" y1="6" x2="3.01" y2="6"/>
+                        <line x1="3" y1="12" x2="3.01" y2="12"/>
+                        <line x1="3" y1="18" x2="3.01" y2="18"/>
+                    </svg>
+                    <h3>Virtual Accounts (<span id="tableCount">0</span>)</h3>
+                </div>
+                <div class="card-header-right">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <input 
+                            type="text" 
+                            class="search-input" 
+                            id="searchInput" 
+                            placeholder="Search by email, account number, or bank..."
+                        >
+                    </div>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="accountsTable">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Ref ID</th>
+                            <th>Account Name</th>
+                            <th>Account Number</th>
+                            <th>Bank Name</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data will be populated here -->
+                    </tbody>
+                </table>
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                    </div>
+                    <div class="empty-title">No accounts found</div>
+                    <div class="empty-subtitle">Try adjusting your search or filter criteria</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <div class="loading-text" id="loadingText">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <div class="toast-message" id="toast-message"></div>
+    </div>
+
+    <script>
+        // Sample data - In production, this would come from an API
+        let virtualAccounts = [
+            {
+                email: 'john.doe@example.com',
+                refId: 'REF001234',
+                accountName: 'John Doe',
+                accountNumber: '1234567890',
+                bankName: 'Providus Bank',
+                bankCode: 'PRO',
+                status: 'active'
+            },
+            {
+                email: 'jane.smith@example.com',
+                refId: 'REF001235',
+                accountName: 'Jane Smith',
+                accountNumber: '2345678901',
+                bankName: 'Wema Bank',
+                bankCode: 'WEM',
+                status: 'active'
+            },
+            {
+                email: 'mike.johnson@example.com',
+                refId: 'REF001236',
+                accountName: 'Mike Johnson',
+                accountNumber: '3456789012',
+                bankName: 'Sterling Bank',
+                bankCode: 'STR',
+                status: 'active'
+            },
+            {
+                email: 'sarah.williams@example.com',
+                refId: 'REF001237',
+                accountName: 'Sarah Williams',
+                accountNumber: '4567890123',
+                bankName: 'Providus Bank',
+                bankCode: 'PRO',
+                status: 'active'
+            },
+            {
+                email: 'david.brown@example.com',
+                refId: 'REF001238',
+                accountName: 'David Brown',
+                accountNumber: '5678901234',
+                bankName: 'Wema Bank',
+                bankCode: 'WEM',
+                status: 'inactive'
+            },
+            {
+                email: 'emma.davis@example.com',
+                refId: 'REF001239',
+                accountName: 'Emma Davis',
+                accountNumber: '6789012345',
+                bankName: 'Sterling Bank',
+                bankCode: 'STR',
+                status: 'active'
+            },
+            {
+                email: 'chris.wilson@example.com',
+                refId: 'REF001240',
+                accountName: 'Chris Wilson',
+                accountNumber: '7890123456',
+                bankName: 'Providus Bank',
+                bankCode: 'PRO',
+                status: 'active'
+            },
+            {
+                email: 'lisa.taylor@example.com',
+                refId: 'REF001241',
+                accountName: 'Lisa Taylor',
+                accountNumber: '8901234567',
+                bankName: 'Wema Bank',
+                bankCode: 'WEM',
+                status: 'active'
+            }
+        ];
+
+        let filteredAccounts = [...virtualAccounts];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTable();
+            updateStats();
+            
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                filteredAccounts = virtualAccounts.filter(account => 
+                    account.email.toLowerCase().includes(searchTerm) ||
+                    account.accountNumber.includes(searchTerm) ||
+                    account.bankName.toLowerCase().includes(searchTerm) ||
+                    account.refId.toLowerCase().includes(searchTerm) ||
+                    account.accountName.toLowerCase().includes(searchTerm)
+                );
+                renderTable();
+            });
+        });
+
+        // Render table
+        function renderTable() {
+            const tableBody = document.getElementById('tableBody');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (filteredAccounts.length === 0) {
+                tableBody.innerHTML = '';
+                emptyState.style.display = 'block';
+                document.getElementById('tableCount').textContent = '0';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            document.getElementById('tableCount').textContent = filteredAccounts.length;
+
+            tableBody.innerHTML = filteredAccounts.map((account, index) => `
+                <tr>
+                    <td class="email-cell">${account.email}</td>
+                    <td class="ref-cell">${account.refId}</td>
+                    <td class="account-name-cell">${account.accountName}</td>
+                    <td class="account-number-cell">${account.accountNumber}</td>
+                    <td>
+                        <div class="bank-cell">
+                            <div class="bank-logo">${account.bankCode}</div>
+                            ${account.bankName}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge ${account.status}">
+                            ${account.status.charAt(0).toUpperCase() + account.status.slice(1)}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-cell">
+                            <button 
+                                class="btn btn-warning btn-icon" 
+                                onclick="regenerateAccount(${index})"
+                                title="Regenerate Account Number"
+                            >
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="1 4 1 10 7 10"/>
+                                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                                </svg>
+                            </button>
+                            <button 
+                                class="btn btn-secondary btn-icon" 
+                                onclick="copyAccountNumber('${account.accountNumber}')"
+                                title="Copy Account Number"
+                            >
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('totalAccounts').textContent = virtualAccounts.length;
+            document.getElementById('activeAccounts').textContent = 
+                virtualAccounts.filter(a => a.status === 'active').length;
+            
+            const uniqueBanks = new Set(virtualAccounts.map(a => a.bankName));
+            document.getElementById('banksCount').textContent = uniqueBanks.size;
+        }
+
+        // Regenerate account number
+        function regenerateAccount(index) {
+            const account = filteredAccounts[index];
+            
+            if (!confirm(`Are you sure you want to regenerate the account number for ${account.email}? This action cannot be undone.`)) {
+                return;
+            }
+
+            showLoading('Regenerating account number...');
+
+            // Simulate API call
+            setTimeout(() => {
+                // Generate new account number (10 digits)
+                const newAccountNumber = Math.floor(1000000000 + Math.random() * 9000000000).toString();
+                
+                // Find in original array and update
+                const originalIndex = virtualAccounts.findIndex(a => a.refId === account.refId);
+                if (originalIndex !== -1) {
+                    virtualAccounts[originalIndex].accountNumber = newAccountNumber;
+                    
+                    // Update filtered accounts
+                    filteredAccounts = virtualAccounts.filter(acc => 
+                        filteredAccounts.some(fa => fa.refId === acc.refId)
+                    );
+                    
+                    renderTable();
+                    hideLoading();
+                    showToast(`Account number regenerated successfully for ${account.email}`, 'success');
+                    
+                    // Save to localStorage
+                    localStorage.setItem('virtualAccounts', JSON.stringify(virtualAccounts));
+                }
+            }, 1500);
+        }
+
+        // Copy account number
+        function copyAccountNumber(accountNumber) {
+            navigator.clipboard.writeText(accountNumber).then(() => {
+                showToast('Account number copied to clipboard', 'success');
+            }).catch(() => {
+                showToast('Failed to copy account number', 'error');
+            });
+        }
+
+        // Export data
+        function exportData() {
+            showLoading('Exporting data...');
+
+            setTimeout(() => {
+                // Convert to CSV
+                const headers = ['Email', 'Ref ID', 'Account Name', 'Account Number', 'Bank Name', 'Status'];
+                const csvContent = [
+                    headers.join(','),
+                    ...virtualAccounts.map(account => [
+                        account.email,
+                        account.refId,
+                        account.accountName,
+                        account.accountNumber,
+                        account.bankName,
+                        account.status
+                    ].join(','))
+                ].join('\n');
+
+                // Download
+                const blob = new Blob([csvContent], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `virtual-accounts-${new Date().toISOString().split('T')[0]}.csv`;
+                a.click();
+                window.URL.revokeObjectURL(url);
+
+                hideLoading();
+                showToast('Data exported successfully', 'success');
+            }, 1000);
+        }
+
+        // Refresh data
+        function refreshData() {
+            showLoading('Refreshing data...');
+
+            // Simulate API call
+            setTimeout(() => {
+                // In production, fetch from API
+                filteredAccounts = [...virtualAccounts];
+                renderTable();
+                updateStats();
+                hideLoading();
+                showToast('Data refreshed successfully', 'success');
+            }, 1000);
+        }
+
+        // Go back
+        function goBack() {
+            window.history.back();
+        }
+
+        // Show loading
+        function showLoading(text) {
+            document.getElementById('loadingText').textContent = text;
+            document.getElementById('loadingOverlay').classList.add('show');
+        }
+
+        // Hide loading
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
+        }
+
+        // Show toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+
+            toast.className = `toast ${type}`;
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Load from localStorage if available
+        const savedAccounts = localStorage.getItem('virtualAccounts');
+        if (savedAccounts) {
+            virtualAccounts = JSON.parse(savedAccounts);
+            filteredAccounts = [...virtualAccounts];
+        }
+    </script>
+</body>
+</html>

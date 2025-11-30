@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Personalization | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-navy: #0F172A;
+            --accent-cyan: #06B6D4;
+            --neutral-gray: #CBD5E1;
+            --light-bg: #F1F5F9;
+            --white: #FFFFFF;
+            --success-green: #10B981;
+            --warning-yellow: #F59E0B;
+            --error-red: #EF4444;
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+            --border-color: #E2E8F0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary-navy);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-cyan);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--white);
+            fill: none;
+        }
+
+        .header-title {
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--white);
+            font-size: 0.8rem;
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 1.25rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 1.25rem;
+        }
+
+        .page-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 400;
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .stat-icon.pending {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .stat-icon.pending svg {
+            stroke: var(--warning-yellow);
+        }
+
+        .stat-icon.processing {
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .stat-icon.processing svg {
+            stroke: var(--accent-cyan);
+        }
+
+        .stat-icon.completed {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .stat-icon.completed svg {
+            stroke: var(--success-green);
+        }
+
+        .stat-icon.rejected {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .stat-icon.rejected svg {
+            stroke: var(--error-red);
+        }
+
+        .stat-info h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .stat-info p {
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .filter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .filter-title {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .filter-title svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--accent-cyan);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .filter-group label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-family: inherit;
+            color: var(--text-primary);
+            background: var(--white);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.1);
+        }
+
+        .filter-group input::placeholder {
+            color: var(--neutral-gray);
+            font-size: 0.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            padding: 0.5rem 0.875rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #0891B2;
+        }
+
+        .btn-secondary {
+            background: var(--light-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        .btn-success {
+            background: var(--success-green);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        /* Table Section */
+        .table-section {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.875rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--light-bg);
+        }
+
+        .table-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .table-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .result-count {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .result-count span {
+            font-weight: 600;
+            color: var(--accent-cyan);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--light-bg);
+        }
+
+        th {
+            padding: 0.65rem 1rem;
+            text-align: left;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 0.65rem 1rem;
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: background 0.15s;
+        }
+
+        tbody tr:hover {
+            background: rgba(241, 245, 249, 0.5);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .trn-id {
+            font-weight: 600;
+            color: var(--primary-navy);
+            font-size: 0.75rem;
+        }
+
+        .tracking-id {
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            font-size: 0.75rem;
+            background: rgba(6, 182, 212, 0.08);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            letter-spacing: 0.02em;
+        }
+
+        .email-cell {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: capitalize;
+            letter-spacing: 0.01em;
+        }
+
+        .status-badge .dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: #B45309;
+        }
+
+        .status-pending .dot {
+            background: var(--warning-yellow);
+        }
+
+        .status-processing {
+            background: rgba(6, 182, 212, 0.1);
+            color: #0E7490;
+        }
+
+        .status-processing .dot {
+            background: var(--accent-cyan);
+        }
+
+        .status-completed {
+            background: rgba(16, 185, 129, 0.1);
+            color: #047857;
+        }
+
+        .status-completed .dot {
+            background: var(--success-green);
+        }
+
+        .status-rejected {
+            background: rgba(239, 68, 68, 0.1);
+            color: #B91C1C;
+        }
+
+        .status-rejected .dot {
+            background: var(--error-red);
+        }
+
+        .timestamp {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .remark-cell {
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .remark-cell:hover {
+            white-space: normal;
+            word-wrap: break-word;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1.25rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--light-bg);
+        }
+
+        .pagination-info {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .pagination-btn {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            background: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: var(--light-bg);
+            border-color: var(--accent-cyan);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-btn svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--text-secondary);
+        }
+
+        .page-numbers {
+            display: flex;
+            gap: 0.2rem;
+        }
+
+        .page-number {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            background: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: all 0.2s;
+        }
+
+        .page-number:hover {
+            background: var(--light-bg);
+        }
+
+        .page-number.active {
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            color: var(--white);
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        .empty-state svg {
+            width: 48px;
+            height: 48px;
+            stroke: var(--neutral-gray);
+            margin-bottom: 0.75rem;
+        }
+
+        .empty-state h3 {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+            font-weight: 600;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            font-size: 0.8rem;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--success-green);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0.75rem 1rem;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-actions {
+                flex-wrap: wrap;
+            }
+
+            .table-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+
+            .pagination {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            th, td {
+                padding: 0.5rem 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <h1 class="header-title">Tracking Personalization</h1>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <div class="user-avatar">AD</div>
+                <span>Admin User</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Personalization Records</h2>
+            <p class="page-subtitle">Manage and track personalization requests by tracking ID</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon pending">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="pending-count">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon processing">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12a9 9 0 11-6.219-8.56"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="processing-count">0</h3>
+                    <p>Processing</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon completed">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="completed-count">0</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon rejected">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="15" y1="9" x2="9" y2="15"/>
+                        <line x1="9" y1="9" x2="15" y2="15"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="rejected-count">0</h3>
+                    <p>Rejected</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-header">
+                <div class="filter-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                    </svg>
+                    Search & Filter
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-secondary" onclick="resetFilters()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8"/>
+                            <path d="M21 3v5h-5"/>
+                            <path d="M21 12a9 9 0 01-9 9 9.75 9.75 0 01-6.74-2.74L3 16"/>
+                            <path d="M3 21v-5h5"/>
+                        </svg>
+                        Reset
+                    </button>
+                    <button class="btn btn-primary" onclick="applyFilters()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        Search
+                    </button>
+                </div>
+            </div>
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="filter-email">Email Address</label>
+                    <input type="email" id="filter-email" placeholder="Enter email address">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-tracking">Tracking ID</label>
+                    <input type="text" id="filter-tracking" placeholder="Enter tracking ID">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-status">Status</label>
+                    <select id="filter-status">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="completed">Completed</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-date">Date Range</label>
+                    <input type="date" id="filter-date">
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-section">
+            <div class="table-header">
+                <h3 class="table-title">Personalization Records</h3>
+                <div class="table-info">
+                    <span class="result-count">Showing <span id="showing-count">0</span> of <span id="total-count">0</span> records</span>
+                    <button class="btn btn-success" onclick="downloadFilteredData()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Download CSV
+                    </button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TRN ID</th>
+                            <th>Email</th>
+                            <th>Tracking ID</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+                            <th>Remark</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                </svg>
+                <h3>No records found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <div class="pagination-info">
+                    Page <span id="current-page">1</span> of <span id="total-pages">1</span>
+                </div>
+                <div class="pagination-controls">
+                    <button class="pagination-btn" id="prev-btn" onclick="previousPage()" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="page-numbers">
+                        <!-- Page numbers will be populated by JavaScript -->
+                    </div>
+                    <button class="pagination-btn" id="next-btn" onclick="nextPage()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span id="toast-message">Download completed successfully!</span>
+    </div>
+
+    <script>
+        // Sample Data for Tracking Personalization
+        const sampleData = [
+            { trnId: 'TRK001', email: 'adebayo.samuel@example.com', trackingId: 'TRK-2024-A1B2C3', status: 'completed', timestamp: '2024-01-15 09:30:45', remark: 'Personalization applied successfully' },
+            { trnId: 'TRK002', email: 'fatima.hassan@example.com', trackingId: 'TRK-2024-D4E5F6', status: 'pending', timestamp: '2024-01-15 10:15:22', remark: 'Awaiting user preferences confirmation' },
+            { trnId: 'TRK003', email: 'chukwu.emeka@example.com', trackingId: 'TRK-2024-G7H8I9', status: 'processing', timestamp: '2024-01-15 11:45:00', remark: 'Customization in progress' },
+            { trnId: 'TRK004', email: 'amina.yusuf@example.com', trackingId: 'TRK-2024-J0K1L2', status: 'rejected', timestamp: '2024-01-15 12:00:33', remark: 'Invalid tracking format provided' },
+            { trnId: 'TRK005', email: 'oluwaseun.ade@example.com', trackingId: 'TRK-2024-M3N4O5', status: 'completed', timestamp: '2024-01-15 13:20:11', remark: 'All preferences saved' },
+            { trnId: 'TRK006', email: 'blessing.okon@example.com', trackingId: 'TRK-2024-P6Q7R8', status: 'pending', timestamp: '2024-01-15 14:05:55', remark: 'Initial request received' },
+            { trnId: 'TRK007', email: 'ibrahim.musa@example.com', trackingId: 'TRK-2024-S9T0U1', status: 'processing', timestamp: '2024-01-15 14:30:00', remark: 'Applying custom settings' },
+            { trnId: 'TRK008', email: 'ngozi.okwu@example.com', trackingId: 'TRK-2024-V2W3X4', status: 'completed', timestamp: '2024-01-15 15:10:22', remark: 'Priority personalization complete' },
+            { trnId: 'TRK009', email: 'abdullahi.sani@example.com', trackingId: 'TRK-2024-Y5Z6A7', status: 'rejected', timestamp: '2024-01-15 15:45:18', remark: 'Duplicate tracking ID detected' },
+            { trnId: 'TRK010', email: 'chioma.eze@example.com', trackingId: 'TRK-2024-B8C9D0', status: 'pending', timestamp: '2024-01-15 16:00:00', remark: 'Pending admin approval' },
+            { trnId: 'TRK011', email: 'yusuf.bello@example.com', trackingId: 'TRK-2024-E1F2G3', status: 'processing', timestamp: '2024-01-16 08:30:00', remark: 'Template customization ongoing' },
+            { trnId: 'TRK012', email: 'grace.obi@example.com', trackingId: 'TRK-2024-H4I5J6', status: 'completed', timestamp: '2024-01-16 09:15:45', remark: 'Express processing complete' },
+            { trnId: 'TRK013', email: 'emmanuel.peter@example.com', trackingId: 'TRK-2024-K7L8M9', status: 'pending', timestamp: '2024-01-16 10:00:00', remark: 'Additional details required' },
+            { trnId: 'TRK014', email: 'halima.danjuma@example.com', trackingId: 'TRK-2024-N0O1P2', status: 'rejected', timestamp: '2024-01-16 10:45:33', remark: 'Conflicting personalization rules' },
+            { trnId: 'TRK015', email: 'tunde.akinsola@example.com', trackingId: 'TRK-2024-Q3R4S5', status: 'processing', timestamp: '2024-01-16 11:30:00', remark: 'Final configuration stage' },
+        ];
+
+        // State
+        let filteredData = [...sampleData];
+        let currentPage = 1;
+        const itemsPerPage = 30;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats();
+            renderTable();
+            setupEventListeners();
+        });
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            document.getElementById('filter-email').addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') applyFilters();
+            });
+            document.getElementById('filter-tracking').addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') applyFilters();
+            });
+        }
+
+        // Update Statistics
+        function updateStats() {
+            const stats = {
+                pending: sampleData.filter(d => d.status === 'pending').length,
+                processing: sampleData.filter(d => d.status === 'processing').length,
+                completed: sampleData.filter(d => d.status === 'completed').length,
+                rejected: sampleData.filter(d => d.status === 'rejected').length
+            };
+
+            document.getElementById('pending-count').textContent = stats.pending;
+            document.getElementById('processing-count').textContent = stats.processing;
+            document.getElementById('completed-count').textContent = stats.completed;
+            document.getElementById('rejected-count').textContent = stats.rejected;
+        }
+
+        // Apply Filters
+        function applyFilters() {
+            const email = document.getElementById('filter-email').value.toLowerCase().trim();
+            const tracking = document.getElementById('filter-tracking').value.toLowerCase().trim();
+            const status = document.getElementById('filter-status').value;
+            const date = document.getElementById('filter-date').value;
+
+            filteredData = sampleData.filter(item => {
+                const matchEmail = !email || item.email.toLowerCase().includes(email);
+                const matchTracking = !tracking || item.trackingId.toLowerCase().includes(tracking);
+                const matchStatus = !status || item.status === status;
+                const matchDate = !date || item.timestamp.startsWith(date);
+
+                return matchEmail && matchTracking && matchStatus && matchDate;
+            });
+
+            currentPage = 1;
+            renderTable();
+        }
+
+        // Reset Filters
+        function resetFilters() {
+            document.getElementById('filter-email').value = '';
+            document.getElementById('filter-tracking').value = '';
+            document.getElementById('filter-status').value = '';
+            document.getElementById('filter-date').value = '';
+
+            filteredData = [...sampleData];
+            currentPage = 1;
+            renderTable();
+        }
+
+        // Render Table
+        function renderTable() {
+            const tableBody = document.getElementById('table-body');
+            const emptyState = document.getElementById('empty-state');
+            const pagination = document.getElementById('pagination');
+
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageData = filteredData.slice(startIndex, endIndex);
+            const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+
+            // Update counts
+            document.getElementById('showing-count').textContent = pageData.length;
+            document.getElementById('total-count').textContent = filteredData.length;
+
+            if (filteredData.length === 0) {
+                tableBody.innerHTML = '';
+                emptyState.style.display = 'block';
+                pagination.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            pagination.style.display = 'flex';
+
+            // Render rows
+            tableBody.innerHTML = pageData.map(item => `
+                <tr>
+                    <td class="trn-id">${item.trnId}</td>
+                    <td class="email-cell">${item.email}</td>
+                    <td><span class="tracking-id">${item.trackingId}</span></td>
+                    <td>
+                        <span class="status-badge status-${item.status}">
+                            <span class="dot"></span>
+                            ${item.status}
+                        </span>
+                    </td>
+                    <td class="timestamp">${item.timestamp}</td>
+                    <td class="remark-cell" title="${item.remark}">${item.remark}</td>
+                </tr>
+            `).join('');
+
+            // Update pagination
+            updatePagination(totalPages);
+        }
+
+        // Update Pagination
+        function updatePagination(totalPages) {
+            document.getElementById('current-page').textContent = currentPage;
+            document.getElementById('total-pages').textContent = totalPages;
+
+            document.getElementById('prev-btn').disabled = currentPage === 1;
+            document.getElementById('next-btn').disabled = currentPage === totalPages;
+
+            // Render page numbers
+            const pageNumbers = document.getElementById('page-numbers');
+            let html = '';
+
+            for (let i = 1; i <= Math.min(totalPages, 5); i++) {
+                html += `<button class="page-number ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+
+            pageNumbers.innerHTML = html;
+        }
+
+        // Pagination Controls
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderTable();
+            }
+        }
+
+        function nextPage() {
+            const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderTable();
+            }
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderTable();
+        }
+
+        // Download Filtered Data as CSV
+        function downloadFilteredData() {
+            if (filteredData.length === 0) {
+                showToast('No data to download!');
+                return;
+            }
+
+            const headers = ['TRN ID', 'Email', 'Tracking ID', 'Status', 'Timestamp', 'Remark'];
+            const csvContent = [
+                headers.join(','),
+                ...filteredData.map(item => [
+                    item.trnId,
+                    item.email,
+                    item.trackingId,
+                    item.status,
+                    item.timestamp,
+                    `"${item.remark.replace(/"/g, '""')}"`
+                ].join(','))
+            ].join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+
+            link.setAttribute('href', url);
+            link.setAttribute('download', `tracking_personalization_export_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast(`Successfully downloaded ${filteredData.length} records!`);
+        }
+
+        // Show Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

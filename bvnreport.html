@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BVN Retrieval Report Preparation | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-navy: #0F172A;
+            --accent-cyan: #06B6D4;
+            --accent-cyan-dark: #0891B2;
+            --neutral-gray: #CBD5E1;
+            --light-bg: #F1F5F9;
+            --white: #FFFFFF;
+            --success-green: #10B981;
+            --warning-yellow: #F59E0B;
+            --error-red: #EF4444;
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+            --border-color: #E2E8F0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary-navy);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--white);
+        }
+
+        .logo {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-cyan);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--white);
+            fill: none;
+        }
+
+        .header-title {
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--white);
+            font-size: 0.8rem;
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 1.25rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 1.25rem;
+        }
+
+        .page-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 400;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--light-bg);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-header svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent-cyan);
+        }
+
+        .card-header h3 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        /* Input Section */
+        .input-section {
+            margin-bottom: 1rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .format-hint {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            background: rgba(6, 182, 212, 0.08);
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            font-size: 0.7rem;
+            color: var(--accent-cyan-dark);
+        }
+
+        .format-hint svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--accent-cyan);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .format-examples {
+            flex: 1;
+        }
+
+        .format-examples p {
+            margin-bottom: 0.35rem;
+        }
+
+        .format-examples p:last-child {
+            margin-bottom: 0;
+        }
+
+        .format-hint code {
+            background: rgba(6, 182, 212, 0.15);
+            padding: 0.15rem 0.35rem;
+            border-radius: 3px;
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 0.65rem;
+        }
+
+        .data-textarea {
+            width: 100%;
+            min-height: 250px;
+            padding: 0.75rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 6px;
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 0.75rem;
+            line-height: 1.6;
+            resize: vertical;
+            transition: all 0.2s;
+            background: var(--white);
+        }
+
+        .data-textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        .data-textarea.has-content {
+            border-color: var(--success-green);
+        }
+
+        .data-textarea.has-error {
+            border-color: var(--error-red);
+        }
+
+        .input-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: var(--light-bg);
+            border-radius: 6px;
+            font-size: 0.7rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.65rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-cyan-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(6, 182, 212, 0.2);
+        }
+
+        .btn-primary:disabled {
+            background: var(--neutral-gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1.5px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-bg);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* Results Section */
+        .results-section {
+            display: none;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .results-stats {
+            display: flex;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: var(--light-bg);
+            border-radius: 6px;
+        }
+
+        .stat-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-icon.success {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .stat-icon.error {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .stat-icon.processing {
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .stat-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .stat-icon.success svg {
+            stroke: var(--success-green);
+        }
+
+        .stat-icon.error svg {
+            stroke: var(--error-red);
+        }
+
+        .stat-icon.processing svg {
+            stroke: var(--accent-cyan);
+        }
+
+        .stat-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .stat-number {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Results Table */
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+        }
+
+        .results-table thead {
+            background: var(--light-bg);
+        }
+
+        .results-table th {
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            font-size: 0.65rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .results-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .results-table tbody tr:hover {
+            background: var(--light-bg);
+        }
+
+        .results-table tr.completed {
+            background: rgba(16, 185, 129, 0.03);
+        }
+
+        .results-table tr.rejected {
+            background: rgba(239, 68, 68, 0.03);
+        }
+
+        .results-table tr.processing {
+            background: rgba(6, 182, 212, 0.03);
+        }
+
+        .trn-cell {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 0.7rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .bvn-cell {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 0.7rem;
+        }
+
+        .bvn-cell.found {
+            color: var(--success-green);
+            font-weight: 600;
+        }
+
+        .bvn-cell.not-found {
+            color: var(--error-red);
+        }
+
+        .bvn-cell.processing {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.65rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .status-badge.completed {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-green);
+        }
+
+        .status-badge.rejected {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error-red);
+        }
+
+        .status-badge.processing {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent-cyan-dark);
+        }
+
+        .status-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .status-badge.completed .dot {
+            background: var(--success-green);
+        }
+
+        .status-badge.rejected .dot {
+            background: var(--error-red);
+        }
+
+        .status-badge.processing .dot {
+            background: var(--accent-cyan);
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .loading-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(6, 182, 212, 0.2);
+            border-top-color: var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 1rem;
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--white);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 1001;
+            opacity: 0;
+            transform: translateY(20px);
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success-green);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error-red);
+        }
+
+        .toast-message {
+            font-size: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+
+            .results-stats {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            .stat-card {
+                flex: 1;
+                min-width: calc(50% - 0.375rem);
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .results-table {
+                font-size: 0.7rem;
+            }
+
+            .results-table th,
+            .results-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="back-btn" onclick="goBack()">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                </svg>
+            </div>
+            <h1 class="header-title">BVN Retrieval Report</h1>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <div class="user-avatar">AD</div>
+                <span>Admin</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Prepare BVN Retrieval Report</h2>
+            <p class="page-subtitle">Upload BVN retrieval data and update transaction records</p>
+        </div>
+
+        <!-- Data Input Card -->
+        <div class="card">
+            <div class="card-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <h3>Upload BVN Retrieval Data</h3>
+            </div>
+            <div class="card-body">
+                <div class="input-section">
+                    <label class="input-label">Paste Data Below</label>
+                    
+                    <div class="format-hint">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="16" x2="12" y2="12"/>
+                            <line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        <div class="format-examples">
+                            <p><strong>Format:</strong> <code>PhoneNumber|Status|BVN/Message</code></p>
+                            <p>• Completed: <code>08012345678|Completed|22123456789</code></p>
+                            <p>• Processing: <code>08023456789|Processing|Pending verification</code></p>
+                            <p>• Rejected: <code>08034567890|Rejected|No record found</code></p>
+                            <p>• Rejected: <code>08045678901|Rejected|Invalid phone number</code></p>
+                        </div>
+                    </div>
+
+                    <textarea 
+                        id="dataInput" 
+                        class="data-textarea" 
+                        placeholder="Paste your data here (one entry per line)..."
+                        oninput="validateInput()"
+                    ></textarea>
+
+                    <div class="input-stats">
+                        <div class="stat-item">
+                            <span>Total Lines:</span>
+                            <span class="stat-value" id="totalLines">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Valid Entries:</span>
+                            <span class="stat-value" id="validLines">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Invalid Entries:</span>
+                            <span class="stat-value" id="invalidLines">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="processBtn" onclick="processUpload()" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 11 12 14 22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                        Process Data
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearInput()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        Clear Input
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-section">
+            <div class="card">
+                <div class="card-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                    <h3>Processing Results</h3>
+                </div>
+                <div class="card-body">
+                    <div class="results-header">
+                        <div class="results-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon success">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-details">
+                                    <span class="stat-label">Completed</span>
+                                    <span class="stat-number" id="completedCount">0</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon processing">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-details">
+                                    <span class="stat-label">Processing</span>
+                                    <span class="stat-number" id="processingCount">0</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon error">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="15" y1="9" x2="9" y2="15"/>
+                                        <line x1="9" y1="9" x2="15" y2="15"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-details">
+                                    <span class="stat-label">Rejected</span>
+                                    <span class="stat-number" id="rejectedCount">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Phone Number</th>
+                                    <th>Status</th>
+                                    <th>BVN / Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsBody">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="action-buttons" style="margin-top: 1.25rem;">
+                        <button class="btn btn-primary" onclick="updateDatabase()" style="width: 100%;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                <polyline points="17 21 17 13 7 13 7 21"/>
+                                <polyline points="7 3 7 8 15 8"/>
+                            </svg>
+                            Update Transactions
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loadingText">Processing...</div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        // Global variables
+        let processedResults = [];
+        let bvnDatabase = JSON.parse(localStorage.getItem('bvnRetrievalData') || '[]');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            validateInput();
+        });
+
+        // Validate input
+        function validateInput() {
+            const input = document.getElementById('dataInput');
+            const lines = input.value.trim().split('\n').filter(line => line.trim() !== '');
+            
+            let validCount = 0;
+            let invalidCount = 0;
+
+            lines.forEach(line => {
+                if (isValidFormat(line.trim())) {
+                    validCount++;
+                } else {
+                    invalidCount++;
+                }
+            });
+
+            // Update stats
+            document.getElementById('totalLines').textContent = lines.length;
+            document.getElementById('validLines').textContent = validCount;
+            document.getElementById('invalidLines').textContent = invalidCount;
+
+            // Update textarea styling
+            if (lines.length === 0) {
+                input.className = 'data-textarea';
+            } else if (invalidCount > 0) {
+                input.className = 'data-textarea has-error';
+            } else {
+                input.className = 'data-textarea has-content';
+            }
+
+            // Enable/disable process button
+            const processBtn = document.getElementById('processBtn');
+            processBtn.disabled = validCount === 0;
+        }
+
+        // Check if line is in valid format: PhoneNumber|Status|BVN/Message
+        function isValidFormat(line) {
+            const parts = line.split('|');
+            
+            // Must have exactly 3 parts
+            if (parts.length !== 3) return false;
+
+            const phoneNumber = parts[0].trim();
+            const status = parts[1].trim().toLowerCase();
+            const remark = parts[2].trim();
+            
+            // Phone number must be 11 digits starting with 0
+            if (!/^0\d{10}$/.test(phoneNumber)) return false;
+
+            // Status must be one of: completed, processing, rejected
+            if (!['completed', 'processing', 'rejected'].includes(status)) return false;
+
+            // Remark must not be empty
+            if (remark.length === 0) return false;
+
+            return true;
+        }
+
+        // Normalize status
+        function normalizeStatus(status) {
+            return status.toLowerCase();
+        }
+
+        // Check if remark is a BVN (11 digits)
+        function isBVN(remark) {
+            return /^\d{11}$/.test(remark);
+        }
+
+        // Clear input
+        function clearInput() {
+            const input = document.getElementById('dataInput');
+            input.value = '';
+            input.className = 'data-textarea';
+            validateInput();
+            
+            // Hide results section
+            document.getElementById('resultsSection').style.display = 'none';
+            processedResults = [];
+
+            showToast('Input cleared', 'success');
+        }
+
+        // Process upload
+        function processUpload() {
+            const input = document.getElementById('dataInput');
+            const lines = input.value.trim().split('\n').filter(line => line.trim() !== '');
+
+            if (lines.length === 0) {
+                showToast('No data to process', 'error');
+                return;
+            }
+
+            // Show loading
+            showLoading('Processing BVN retrieval data...');
+
+            setTimeout(() => {
+                processedResults = [];
+                let completedCount = 0;
+                let processingCount = 0;
+                let rejectedCount = 0;
+
+                lines.forEach((line, index) => {
+                    const trimmedLine = line.trim();
+                    if (!isValidFormat(trimmedLine)) return;
+
+                    const parts = trimmedLine.split('|');
+                    const phoneNumber = parts[0].trim();
+                    const status = normalizeStatus(parts[1].trim());
+                    const remark = parts[2].trim();
+
+                    const result = {
+                        index: index + 1,
+                        phoneNumber: phoneNumber,
+                        status: status,
+                        remark: remark,
+                        isBVN: isBVN(remark)
+                    };
+
+                    if (status === 'completed') {
+                        completedCount++;
+                    } else if (status === 'processing') {
+                        processingCount++;
+                    } else if (status === 'rejected') {
+                        rejectedCount++;
+                    }
+
+                    processedResults.push(result);
+                });
+
+                // Update results display
+                displayResults(completedCount, processingCount, rejectedCount);
+                hideLoading();
+                showToast(`Processed ${processedResults.length} BVN retrieval records`, 'success');
+
+            }, 1000);
+        }
+
+        // Format Phone Number
+        function formatPhoneNumber(phone) {
+            if (phone.length === 11) {
+                return `${phone.slice(0, 4)} ${phone.slice(4, 7)} ${phone.slice(7)}`;
+            }
+            return phone;
+        }
+
+        // Display results
+        function displayResults(completedCount, processingCount, rejectedCount) {
+            document.getElementById('resultsSection').style.display = 'block';
+            document.getElementById('completedCount').textContent = completedCount;
+            document.getElementById('processingCount').textContent = processingCount;
+            document.getElementById('rejectedCount').textContent = rejectedCount;
+
+            const resultsBody = document.getElementById('resultsBody');
+            resultsBody.innerHTML = '';
+
+            processedResults.forEach(result => {
+                const row = document.createElement('tr');
+                row.className = result.status;
+
+                let remarkClass = '';
+                let remarkDisplay = result.remark;
+
+                if (result.status === 'completed' && result.isBVN) {
+                    remarkClass = 'bvn-cell found';
+                } else if (result.status === 'rejected') {
+                    remarkClass = 'bvn-cell not-found';
+                } else if (result.status === 'processing') {
+                    remarkClass = 'bvn-cell processing';
+                }
+
+                row.innerHTML = `
+                    <td><strong>${result.index}</strong></td>
+                    <td class="trn-cell">${formatPhoneNumber(result.phoneNumber)}</td>
+                    <td>
+                        <span class="status-badge ${result.status}">
+                            <span class="dot"></span>
+                            ${result.status.charAt(0).toUpperCase() + result.status.slice(1)}
+                        </span>
+                    </td>
+                    <td class="${remarkClass}">${remarkDisplay}</td>
+                `;
+
+                resultsBody.appendChild(row);
+            });
+
+            // Scroll to results
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update database
+        function updateDatabase() {
+            if (processedResults.length === 0) {
+                showToast('No records to update', 'error');
+                return;
+            }
+
+            showLoading('Updating BVN retrieval transactions...');
+
+            setTimeout(() => {
+                // Update or add to database
+                processedResults.forEach(result => {
+                    const dbIndex = bvnDatabase.findIndex(r => 
+                        r.phoneNumber === result.phoneNumber
+                    );
+
+                    const record = {
+                        phoneNumber: result.phoneNumber,
+                        status: result.status,
+                        remark: result.remark,
+                        updatedAt: new Date().toISOString()
+                    };
+
+                    if (dbIndex !== -1) {
+                        // Update existing record
+                        bvnDatabase[dbIndex].status = result.status;
+                        bvnDatabase[dbIndex].remark = result.remark;
+                        bvnDatabase[dbIndex].updatedAt = record.updatedAt;
+                    } else {
+                        // Add new record
+                        bvnDatabase.push(record);
+                    }
+                });
+
+                hideLoading();
+                showToast(`Updated ${processedResults.length} BVN retrieval records`, 'success');
+
+                // Store in localStorage
+                localStorage.setItem('bvnRetrievalData', JSON.stringify(bvnDatabase));
+
+            }, 1500);
+        }
+
+        // Go back
+        function goBack() {
+            if (confirm('Are you sure you want to go back? Any unsaved data will be lost.')) {
+                window.history.back();
+            }
+        }
+
+        // Show loading
+        function showLoading(text) {
+            document.getElementById('loadingText').textContent = text;
+            document.getElementById('loadingOverlay').classList.add('show');
+        }
+
+        // Hide loading
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
+        }
+
+        // Show toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+
+            toast.className = `toast ${type}`;
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

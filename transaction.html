@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-navy: #0F172A;
+            --accent-cyan: #06B6D4;
+            --accent-cyan-dark: #0891B2;
+            --neutral-gray: #CBD5E1;
+            --light-bg: #F1F5F9;
+            --white: #FFFFFF;
+            --success-green: #10B981;
+            --warning-yellow: #F59E0B;
+            --error-red: #EF4444;
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+            --border-color: #E2E8F0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary-navy);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--white);
+        }
+
+        .logo {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-cyan);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--white);
+            fill: none;
+        }
+
+        .header-title {
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--white);
+            font-size: 0.8rem;
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 1.25rem 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 1.25rem;
+        }
+
+        .page-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 400;
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .stat-icon.success {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .stat-icon.success svg {
+            stroke: var(--success-green);
+        }
+
+        .stat-icon.pending {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .stat-icon.pending svg {
+            stroke: var(--warning-yellow);
+        }
+
+        .stat-icon.failed {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .stat-icon.failed svg {
+            stroke: var(--error-red);
+        }
+
+        .stat-icon.total {
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .stat-icon.total svg {
+            stroke: var(--accent-cyan);
+        }
+
+        .stat-info h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .stat-info p {
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .filter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .filter-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .filter-title svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--accent-cyan);
+        }
+
+        .filter-toggle {
+            background: none;
+            border: none;
+            color: var(--accent-cyan);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .filter-toggle svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--accent-cyan);
+            transition: transform 0.3s;
+        }
+
+        .filter-toggle.collapsed svg {
+            transform: rotate(180deg);
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-input,
+        .filter-select {
+            padding: 0.5rem 0.65rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .filter-input:focus,
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-cyan-dark);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1.5px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-bg);
+        }
+
+        /* Table Card */
+        .table-card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--light-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .table-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .table-header svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent-cyan);
+        }
+
+        .table-header h3 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .table-count {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        .table-count strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Table */
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+        }
+
+        .transaction-table thead {
+            background: var(--light-bg);
+        }
+
+        .transaction-table th {
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            font-size: 0.65rem;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        .transaction-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .transaction-table tbody tr {
+            transition: background 0.2s;
+        }
+
+        .transaction-table tbody tr:hover {
+            background: var(--light-bg);
+        }
+
+        .trn-id {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.7rem;
+        }
+
+        .email-cell {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        .service-cell {
+            color: var(--text-primary);
+            font-size: 0.75rem;
+        }
+
+        .amount-cell {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-weight: 600;
+            color: var(--success-green);
+            font-size: 0.75rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .status-badge.completed {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-green);
+        }
+
+        .status-badge.completed .dot {
+            background: var(--success-green);
+        }
+
+        .status-badge.pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-yellow);
+        }
+
+        .status-badge.pending .dot {
+            background: var(--warning-yellow);
+        }
+
+        .status-badge.failed {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error-red);
+        }
+
+        .status-badge.failed .dot {
+            background: var(--error-red);
+        }
+
+        .remark-cell {
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            max-width: 200px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .date-cell {
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            white-space: nowrap;
+        }
+
+        .refund-btn {
+            padding: 0.35rem 0.65rem;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error-red);
+            border: none;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .refund-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .refund-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            stroke: var(--neutral-gray);
+            margin: 0 auto 1rem;
+        }
+
+        .empty-state h4 {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            font-size: 0.75rem;
+        }
+
+        /* Pagination */
+        .pagination {
+            padding: 1rem 1.25rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pagination-info {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .page-btn {
+            width: 32px;
+            height: 32px;
+            border: 1.5px solid var(--border-color);
+            background: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .page-btn svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--text-secondary);
+        }
+
+        .page-btn:hover:not(:disabled) {
+            border-color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.05);
+        }
+
+        .page-btn:hover:not(:disabled) svg {
+            stroke: var(--accent-cyan);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .page-numbers {
+            display: flex;
+            gap: 0.35rem;
+        }
+
+        .page-number {
+            width: 32px;
+            height: 32px;
+            border: 1.5px solid var(--border-color);
+            background: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .page-number:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .page-number.active {
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            color: var(--white);
+        }
+
+        .page-info {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            margin: 0 0.5rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--white);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 1001;
+            opacity: 0;
+            transform: translateY(20px);
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success-green);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error-red);
+        }
+
+        .toast-message {
+            font-size: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .filter-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .transaction-table {
+                font-size: 0.7rem;
+            }
+
+            .transaction-table th,
+            .transaction-table td {
+                padding: 0.5rem;
+            }
+
+            .page-numbers {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="back-btn" onclick="goBack()">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+            </div>
+            <h1 class="header-title">Transaction History</h1>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <div class="user-avatar">AD</div>
+                <span>Admin</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Transaction History</h2>
+            <p class="page-subtitle">View and manage all transactions</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon total">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="1" x2="12" y2="23"/>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalCount">0</h3>
+                    <p>Total Transactions</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon success">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="completedCount">0</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon pending">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="pendingCount">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon failed">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="15" y1="9" x2="9" y2="15"/>
+                        <line x1="9" y1="9" x2="15" y2="15"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="failedCount">0</h3>
+                    <p>Failed</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-header">
+                <div class="filter-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                    </svg>
+                    Filters
+                </div>
+                <button class="filter-toggle" id="filterToggle" onclick="toggleFilters()">
+                    <span>Hide</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="18 15 12 9 6 15"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="filterContent">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">TRN ID</label>
+                        <input type="text" class="filter-input" id="filter-trn" placeholder="Search TRN ID...">
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Email</label>
+                        <input type="text" class="filter-input" id="filter-email" placeholder="Search email...">
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Service Type</label>
+                        <select class="filter-select" id="filter-service">
+                            <option value="">All Services</option>
+                            <option value="NIN Slip Printing">NIN Slip Printing</option>
+                            <option value="BVN Retrieval">BVN Retrieval</option>
+                            <option value="IPE Clearance">IPE Clearance</option>
+                            <option value="NIN Validation">NIN Validation</option>
+                            <option value="Premium Slip">Premium Slip</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Amount</label>
+                        <input type="number" class="filter-input" id="filter-amount" placeholder="Amount...">
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Status</label>
+                        <select class="filter-select" id="filter-status">
+                            <option value="">All Status</option>
+                            <option value="completed">Completed</option>
+                            <option value="pending">Pending</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Remark</label>
+                        <input type="text" class="filter-input" id="filter-remark" placeholder="Search remark...">
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Date From</label>
+                        <input type="date" class="filter-input" id="filter-date-from">
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Date To</label>
+                        <input type="date" class="filter-input" id="filter-date-to">
+                    </div>
+                </div>
+
+                <div class="filter-actions">
+                    <button class="btn btn-primary" onclick="applyFilters()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        Apply Filters
+                    </button>
+                    <button class="btn btn-secondary" onclick="resetFilters()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="1 4 1 10 7 10"/>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                        </svg>
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Card -->
+        <div class="table-card">
+            <div class="table-header">
+                <div class="table-header-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="8" y1="6" x2="21" y2="6"/>
+                        <line x1="8" y1="12" x2="21" y2="12"/>
+                        <line x1="8" y1="18" x2="21" y2="18"/>
+                        <line x1="3" y1="6" x2="3.01" y2="6"/>
+                        <line x1="3" y1="12" x2="3.01" y2="12"/>
+                        <line x1="3" y1="18" x2="3.01" y2="18"/>
+                    </svg>
+                    <h3>All Transactions</h3>
+                </div>
+                <div class="table-count">
+                    Showing <strong id="showingCount">0</strong> of <strong id="totalFilteredCount">0</strong>
+                </div>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>TRN ID</th>
+                            <th>Email</th>
+                            <th>Service</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Remark</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <h4>No transactions found</h4>
+                    <p>Try adjusting your filters</p>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <div class="pagination-info">
+                    Page <strong id="currentPage">1</strong> of <strong id="totalPages">1</strong>
+                </div>
+                <div class="pagination-controls">
+                    <button class="page-btn" id="prevBtn" onclick="previousPage()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="pageNumbers"></div>
+                    <span class="page-info">
+                        <span id="pageRangeStart">1</span>-<span id="pageRangeEnd">50</span>
+                    </span>
+                    <button class="page-btn" id="nextBtn" onclick="nextPage()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        // Sample transaction data
+        const sampleTransactions = [
+            { trnId: 'TRN001', email: 'john.doe@example.com', service: 'NIN Slip Printing', amount: 5000, status: 'completed', remark: 'Slip ready for collection', date: '2024-01-15 09:30:00' },
+            { trnId: 'TRN002', email: 'jane.smith@example.com', service: 'BVN Retrieval', amount: 3000, status: 'pending', remark: 'Processing request', date: '2024-01-15 10:15:00' },
+            { trnId: 'TRN003', email: 'mike.johnson@example.com', service: 'IPE Clearance', amount: 15000, status: 'completed', remark: 'Clearance approved', date: '2024-01-15 11:00:00' },
+            { trnId: 'TRN004', email: 'sarah.williams@example.com', service: 'NIN Validation', amount: 2000, status: 'failed', remark: 'Invalid NIN provided', date: '2024-01-15 11:45:00' },
+            { trnId: 'TRN005', email: 'david.brown@example.com', service: 'Premium Slip', amount: 7500, status: 'completed', remark: 'Premium slip generated', date: '2024-01-15 12:30:00' },
+            { trnId: 'TRN006', email: 'emma.davis@example.com', service: 'NIN Slip Printing', amount: 5000, status: 'pending', remark: 'Awaiting payment confirmation', date: '2024-01-16 08:00:00' },
+            { trnId: 'TRN007', email: 'james.wilson@example.com', service: 'BVN Retrieval', amount: 3000, status: 'completed', remark: 'BVN retrieved successfully', date: '2024-01-16 09:00:00' },
+            { trnId: 'TRN008', email: 'olivia.moore@example.com', service: 'IPE Clearance', amount: 15000, status: 'pending', remark: 'Document verification in progress', date: '2024-01-16 10:00:00' },
+            { trnId: 'TRN009', email: 'william.taylor@example.com', service: 'NIN Validation', amount: 2000, status: 'completed', remark: 'Validation successful', date: '2024-01-16 11:00:00' },
+            { trnId: 'TRN010', email: 'sophia.anderson@example.com', service: 'Premium Slip', amount: 7500, status: 'failed', remark: 'Photo quality insufficient', date: '2024-01-16 12:00:00' },
+        ];
+
+        // Generate more sample data to demonstrate pagination
+        for (let i = 11; i <= 150; i++) {
+            const services = ['NIN Slip Printing', 'BVN Retrieval', 'IPE Clearance', 'NIN Validation', 'Premium Slip'];
+            const statuses = ['completed', 'pending', 'failed'];
+            const service = services[Math.floor(Math.random() * services.length)];
+            const status = statuses[Math.floor(Math.random() * statuses.length)];
+            const amounts = { 'NIN Slip Printing': 5000, 'BVN Retrieval': 3000, 'IPE Clearance': 15000, 'NIN Validation': 2000, 'Premium Slip': 7500 };
+            
+            sampleTransactions.push({
+                trnId: `TRN${String(i).padStart(3, '0')}`,
+                email: `user${i}@example.com`,
+                service: service,
+                amount: amounts[service],
+                status: status,
+                remark: status === 'completed' ? 'Transaction successful' : status === 'pending' ? 'Processing' : 'Error occurred',
+                date: `2024-01-${10 + Math.floor(i / 10)} ${String(8 + (i % 12)).padStart(2, '0')}:${String(i % 60).padStart(2, '0')}:00`
+            });
+        }
+
+        // State
+        let allTransactions = [...sampleTransactions];
+        let filteredTransactions = [...allTransactions];
+        let currentPage = 1;
+        const itemsPerPage = 50;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTransactions();
+            updateStats();
+            renderTable();
+        });
+
+        // Load transactions from localStorage
+        function loadTransactions() {
+            const stored = localStorage.getItem('transactionHistory');
+            if (stored) {
+                allTransactions = JSON.parse(stored);
+                filteredTransactions = [...allTransactions];
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            const total = allTransactions.length;
+            const completed = allTransactions.filter(t => t.status === 'completed').length;
+            const pending = allTransactions.filter(t => t.status === 'pending').length;
+            const failed = allTransactions.filter(t => t.status === 'failed').length;
+
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('failedCount').textContent = failed;
+        }
+
+        // Toggle filters
+        function toggleFilters() {
+            const content = document.getElementById('filterContent');
+            const toggle = document.getElementById('filterToggle');
+            const isHidden = content.style.display === 'none';
+
+            content.style.display = isHidden ? 'block' : 'none';
+            toggle.classList.toggle('collapsed', !isHidden);
+            toggle.querySelector('span').textContent = isHidden ? 'Hide' : 'Show';
+        }
+
+        // Apply filters
+        function applyFilters() {
+            const trnId = document.getElementById('filter-trn').value.toLowerCase();
+            const email = document.getElementById('filter-email').value.toLowerCase();
+            const service = document.getElementById('filter-service').value;
+            const amount = document.getElementById('filter-amount').value;
+            const status = document.getElementById('filter-status').value;
+            const remark = document.getElementById('filter-remark').value.toLowerCase();
+            const dateFrom = document.getElementById('filter-date-from').value;
+            const dateTo = document.getElementById('filter-date-to').value;
+
+            filteredTransactions = allTransactions.filter(transaction => {
+                const matchTrnId = !trnId || transaction.trnId.toLowerCase().includes(trnId);
+                const matchEmail = !email || transaction.email.toLowerCase().includes(email);
+                const matchService = !service || transaction.service === service;
+                const matchAmount = !amount || transaction.amount.toString() === amount;
+                const matchStatus = !status || transaction.status === status;
+                const matchRemark = !remark || transaction.remark.toLowerCase().includes(remark);
+                
+                let matchDate = true;
+                if (dateFrom || dateTo) {
+                    const transactionDate = transaction.date.split(' ')[0];
+                    if (dateFrom && transactionDate < dateFrom) matchDate = false;
+                    if (dateTo && transactionDate > dateTo) matchDate = false;
+                }
+
+                return matchTrnId && matchEmail && matchService && matchAmount && matchStatus && matchRemark && matchDate;
+            });
+
+            currentPage = 1;
+            renderTable();
+            showToast(`Found ${filteredTransactions.length} transactions`, 'success');
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('filter-trn').value = '';
+            document.getElementById('filter-email').value = '';
+            document.getElementById('filter-service').value = '';
+            document.getElementById('filter-amount').value = '';
+            document.getElementById('filter-status').value = '';
+            document.getElementById('filter-remark').value = '';
+            document.getElementById('filter-date-from').value = '';
+            document.getElementById('filter-date-to').value = '';
+
+            filteredTransactions = [...allTransactions];
+            currentPage = 1;
+            renderTable();
+            showToast('Filters reset', 'success');
+        }
+
+        // Format amount
+        function formatAmount(amount) {
+            return parseFloat(amount).toLocaleString('en-NG', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        // Render table
+        function renderTable() {
+            const tableBody = document.getElementById('tableBody');
+            const emptyState = document.getElementById('emptyState');
+            const pagination = document.getElementById('pagination');
+
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageData = filteredTransactions.slice(startIndex, endIndex);
+            const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage);
+
+            // Update counts
+            document.getElementById('showingCount').textContent = pageData.length;
+            document.getElementById('totalFilteredCount').textContent = filteredTransactions.length;
+
+            if (filteredTransactions.length === 0) {
+                tableBody.innerHTML = '';
+                emptyState.style.display = 'block';
+                pagination.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            pagination.style.display = 'flex';
+
+            // Render rows
+            tableBody.innerHTML = pageData.map(transaction => `
+                <tr>
+                    <td class="trn-id">${transaction.trnId}</td>
+                    <td class="email-cell">${transaction.email}</td>
+                    <td class="service-cell">${transaction.service}</td>
+                    <td class="amount-cell">₦${formatAmount(transaction.amount)}</td>
+                    <td>
+                        <span class="status-badge status-${transaction.status}">
+                            <span class="dot"></span>
+                            ${transaction.status.charAt(0).toUpperCase() + transaction.status.slice(1)}
+                        </span>
+                    </td>
+                    <td class="remark-cell" title="${transaction.remark}">${transaction.remark}</td>
+                    <td class="date-cell">${transaction.date}</td>
+                    <td>
+                        <button 
+                            class="refund-btn" 
+                            onclick="refundTransaction('${transaction.trnId}')"
+                            ${transaction.status !== 'completed' ? 'disabled' : ''}
+                        >
+                            Refund
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Update pagination
+            updatePagination(totalPages, startIndex, endIndex);
+        }
+
+        // Update pagination
+        function updatePagination(totalPages, startIndex, endIndex) {
+            document.getElementById('currentPage').textContent = currentPage;
+            document.getElementById('totalPages').textContent = totalPages;
+            document.getElementById('pageRangeStart').textContent = startIndex + 1;
+            document.getElementById('pageRangeEnd').textContent = Math.min(endIndex, filteredTransactions.length);
+
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages;
+
+            // Render page numbers
+            const pageNumbers = document.getElementById('pageNumbers');
+            let html = '';
+
+            const maxVisible = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+
+            if (endPage - startPage < maxVisible - 1) {
+                startPage = Math.max(1, endPage - maxVisible + 1);
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<button class="page-number ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+
+            pageNumbers.innerHTML = html;
+        }
+
+        // Pagination controls
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderTable();
+            }
+        }
+
+        function nextPage() {
+            const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderTable();
+            }
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderTable();
+        }
+
+        // Refund transaction
+        function refundTransaction(trnId) {
+            if (confirm(`Are you sure you want to refund transaction ${trnId}?`)) {
+                const transaction = allTransactions.find(t => t.trnId === trnId);
+                if (transaction) {
+                    transaction.status = 'failed';
+                    transaction.remark = 'Refunded by admin';
+                    
+                    // Update localStorage
+                    localStorage.setItem('transactionHistory', JSON.stringify(allTransactions));
+                    
+                    updateStats();
+                    renderTable();
+                    showToast(`Transaction ${trnId} refunded successfully`, 'success');
+                }
+            }
+        }
+
+        // Go back
+        function goBack() {
+            window.history.back();
+        }
+
+        // Show toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+
+            toast.className = `toast ${type}`;
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
